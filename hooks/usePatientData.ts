@@ -9,7 +9,7 @@ import { useToast } from '../contexts/ToastContext';
 export const usePatientData = (currentUser: User | null) => {
     const [patients, setPatients] = useState<Patient[]>([]);
     const [auditLog, setAuditLog] = useState<AuditEvent[]>([]);
-    const [isLoading, setIsLoading] = useState<boolean>(false);
+    const [isLoading, setIsLoading] = useState<boolean>(true); // Start true to block "Not Found" checks
     const [error, setError] = useState<string | null>(null);
     const { addToast } = useToast();
     console.log("DEBUG: usePatientData render, user:", currentUser?.email);
@@ -64,6 +64,7 @@ export const usePatientData = (currentUser: User | null) => {
             initialize();
         } else {
             setPatients([]);
+            setIsLoading(false);
         }
 
         return () => {
